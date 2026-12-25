@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b101d">
+    <title>نقشه‌ی چهار فصلِ ما • ۳ ماهگی 🍂❄️</title>
+    <!-- پیش‌نمایش شیک هنگام ارسال لینک در تلگرام -->
+    <meta property="og:title" content="نقشه‌ی چهار فصلِ ما • قفلِ فصلِ دوم باز شد! 🍂❄️">
+    <meta property="og:description" content="۴ مهر تا ۴ دی — ۹۰ روزِ اول تموم شد؛ خوش اومدی به اولین زمستونمون ✨">
+    <meta property="og:type" content="website">
+
+    <!-- فونت فارسی وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #0b101d;
+            color: #f8fafc;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-image:
+                radial-gradient(ellipse at 18% 0%, rgba(245, 158, 11, 0.14), transparent 46%),
+                radial-gradient(ellipse at 82% 12%, rgba(125, 211, 252, 0.14), transparent 48%),
+                linear-gradient(180deg, #0b101d 0%, #0f172a 55%, #090d18 100%);
+            transition: background-image 0.9s ease;
+        }
+
+        body.winter-mood {
+            background-image:
+                radial-gradient(ellipse at 20% 0%, rgba(125, 211, 252, 0.18), transparent 50%),
+                radial-gradient(ellipse at 85% 15%, rgba(196, 181, 253, 0.14), transparent 48%),
+                linear-gradient(180deg, #091122 0%, #0e1a30 55%, #070c17 100%);
+        }
+
+        /* کارت‌های شیشه‌ای مینیمال و شیک */
+        .season-card {
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 18px 42px rgba(2, 6, 23, 0.45);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s ease,
+                        box-shadow 0.28s ease,
+                        background-color 0.28s ease;
+        }
+
+        .season-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .season-card:active {
+            transform: scale(0.985);
+        }
+
+        /* درخشش گرم پاییز */
+        .card-autumn {
+            border-color: rgba(251, 191, 36, 0.32);
+            background: linear-gradient(155deg, rgba(43, 28, 16, 0.56) 0%, rgba(15, 23, 42, 0.72) 100%);
+        }
+        .card-autumn:hover {
+            border-color: rgba(251, 191, 36, 0.62);
+            box-shadow: 0 22px 46px rgba(245, 158, 11, 0.14);
+        }
+
+        /* درخشش یخی و جادویی زمستون */
+        .card-winter {
+            border-color: rgba(125, 211, 252, 0.42);
+            background: linear-gradient(155deg, rgba(16, 36, 58, 0.65) 0%, rgba(15, 23, 42, 0.78) 100%);
+            box-shadow: 0 18px 44px rgba(56, 189, 248, 0.14);
+        }
+        .card-winter:hover {
+            border-color: rgba(186, 230, 253, 0.78);
+            box-shadow: 0 24px 50px rgba(56, 189, 248, 0.22);
+        }
+
+        /* کارت‌های قفل‌شده (بهار و تابستون) */
+        .card-locked {
+            background: rgba(15, 23, 42, 0.44);
+            border: 1px dashed rgba(148, 163, 184, 0.25);
+        }
+        .card-locked:hover {
+            border-color: rgba(148, 163, 184, 0.46);
+        }
+
+        /* پالس لطیف روی کارت زمستون قبل از باز کردن قفل */
+        @keyframes winterPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(125, 211, 252, 0.34), 0 18px 44px rgba(56, 189, 248, 0.14); }
+            50% { box-shadow: 0 0 0 6px rgba(125, 211, 252, 0), 0 22px 50px rgba(56, 189, 248, 0.24); }
+        }
+        .pulse-unlock {
+            animation: winterPulse 2.8s ease-in-out infinite;
+        }
+
+        /* مودال نمایش جزئیات هر فصل */
+        .sheet-panel {
+            background: linear-gradient(180deg, rgba(17, 25, 46, 0.96) 0%, rgba(10, 15, 30, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        @keyframes sheetIn {
+            0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .sheet-anim {
+            animation: sheetIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(14px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up {
+            animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* لرزش ظریف برای کارت‌های قفل‌شده */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        .shake-lock {
+            animation: gentleShake 0.32s ease;
+        }
+
+        .thin-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-sky-400/30 selection:text-white">
+
+    <!-- بومِ خیلی لطیفِ برگ‌های طلایی و دانه‌های برف -->
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- دکمه‌ی کوچک صدا در گوشه‌ی بالا -->
+    <button id="soundToggleBtn" type="button" aria-label="تغییر صدا" class="fixed top-4 left-4 z-30 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-800/85 border border-white/10 text-slate-200 flex items-center justify-center backdrop-blur-md transition active:scale-95 cursor-pointer" title="صدای ملایم">
+        <svg id="iconSoundOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="iconSoundOff" class="w-4 h-4 hidden text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+
+    <!-- پیامک کوتاه پایین صفحه (Toast) -->
+    <div id="toastBar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900/95 border border-sky-300/35 text-sky-100 text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 max-w-[90vw] text-center"></div>
+
+    <!-- ==================== محتوای اصلی صفحه ==================== -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-12 pb-16">
+
+        <!-- هدر مینیمال و شیک -->
+        <header class="text-center mb-9 fade-up">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] sm:text-xs font-bold text-amber-200/95 mb-4">
+                <span>۴ مهر ۱۴۰۵</span>
+                <span class="text-slate-500">←</span>
+                <span class="text-sky-200">۴ دی ۱۴۰۵</span>
+                <span class="opacity-40">•</span>
+                <span class="text-slate-200">ماهگردِ ۳ ماهگی</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-3">
+                نقشه‌ی چهار فصلِ ما
+            </h1>
+
+            <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed max-w-md mx-auto mb-6">
+                دقیقاً <span id="daysPassedHighlight" class="text-amber-200 font-extrabold">۹۰ روز</span> گذشت؛ یه فصلِ کامل کنارِ هم بودیم و امشب قفلِ اولین زمستونمون باز شد 🍂❄️
+            </p>
+
+            <!-- نوار پیشرفتِ سالِ اول -->
+            <div class="max-w-md mx-auto rounded-2xl bg-slate-900/65 border border-white/10 p-3.5 backdrop-blur-md">
+                <div class="flex items-center justify-between text-[11px] font-bold mb-2">
+                    <span class="text-slate-300">پیشرفتِ سالِ اولِ ما</span>
+                    <span id="yearProgressLabel" class="text-sky-200">۱ فصل از ۴ فصل • ۲۵٪</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div id="yearProgressBar" class="h-full rounded-full bg-gradient-to-l from-sky-300 via-amber-200 to-amber-400 transition-all duration-700" style="width: 25%;"></div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] text-slate-400 mt-2 px-0.5">
+                    <span>پاییز ✓</span>
+                    <span class="text-sky-300 font-bold">زمستون</span>
+                    <span>بهار</span>
+                    <span>تابستون</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- گرید ۴ فصل (۲×۲ تمیز و لمسی) -->
+        <section id="seasonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-9">
+            <!-- کارت‌ها از طریق اسکریپت رندر می‌شوند تا وضعیت قفل/باز شدن کاملاً زنده باشد -->
+        </section>
+
+        <!-- کارتِ خیلی کوتاه و آرومِ پایین صفحه -->
+        <section class="fade-up rounded-3xl bg-white/[0.035] border border-white/10 p-5 sm:p-6 text-center backdrop-blur-md" style="animation-delay: 0.25s;">
+            <p class="text-xs sm:text-sm text-slate-200/90 leading-7 max-w-md mx-auto">
+                خواستم برای ۳ ماهگیمون چیزِ شلوغی نباشه؛ فقط یه نقشه‌ی کوچیک که هر فصل برگردیم سراغش و ببینیم چقدر قشنگ‌تر کنارِ هم پیش رفتیم.
+            </p>
+            <div class="mt-3 text-xs font-extrabold text-amber-200/95">
+                ۳ ماهگیمون مبارک نرگسِ من — علی 💛
+            </div>
+        </section>
+
+        <footer class="text-center mt-8 text-[11px] text-slate-500">
+            ۴ مهر ۱۴۰۵ تا ابد • قفلِ هر فصل دقیقاً سرِ وقتِ خودش باز می‌شه
+        </footer>
+    </main>
+
+    <!-- ==================== مودالِ بازشونده‌ی جزئیات هر فصل ==================== -->
+    <div id="seasonModal" class="hidden fixed inset-0 z-40 items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div id="seasonSheet" class="sheet-panel sheet-anim w-full max-w-lg rounded-[2rem] p-5 sm:p-7 relative max-h-[90dvh] overflow-y-auto thin-scroll">
+            <button id="closeModalBtn" type="button" aria-label="بستن" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 text-slate-200 flex items-center justify-center text-sm font-bold transition cursor-pointer">
+                ✕
+            </button>
+            <div id="modalBodyContent"></div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           تنظیمات مرکزی «نقشه‌ی چهار فصلِ ما»
+           تاریخ‌ها دقیقاً مطابق تقویم ۱۴۰۵ و ۱۴۰۶ تنظیم شده‌اند.
+           ========================================================================= */
+        const MAP_CONFIG = {
+            metDateISO: '2026-09-26T00:00:00+03:30',         // ۴ مهر ۱۴۰۵
+            winterUnlockISO: '2026-12-25T00:00:00+03:30',    // ۴ دی ۱۴۰۵ (امروز - ۳ ماهگی)
+            springUnlockISO: '2027-03-24T00:00:00+03:30',    // ۴ فروردین ۱۴۰۶ (۶ ماهگی)
+            summerUnlockISO: '2027-06-25T00:00:00+03:30',    // ۴ تیر ۱۴۰۶ (۹ ماهگی)
+            yearOneEndISO: '2027-09-26T00:00:00+03:30',      // ۴ مهر ۱۴۰۶ (یک‌سالگی)
+            storageKey: 'narges_ali_four_seasons_v1'
+        };
+
+        const faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        function toFa(n) {
+            return String(n).replace(/\d/g, d => faDigits[Number(d)]);
+        }
+
+        /* =========================================================================
+           صدای خیلی ملایم و شیک با Web Audio API (برای لحظه‌ی باز شدن قفل زمستون)
+           ========================================================================= */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playChime(type = 'soft') {
+            if (!soundEnabled) return;
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!audioCtx) audioCtx = new AC();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const now = audioCtx.currentTime;
+                const notes = type === 'unlock'
+                    ? [523.25, 659.25, 783.99, 1046.5]
+                    : type === 'lock'
+                        ? [240, 200]
+                        : [587.33, 880];
+
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = type === 'lock' ? 'triangle' : 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+                    gain.gain.linearRampToValueAtTime(type === 'lock' ? 0.04 : 0.06, now + idx * 0.08 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0005, now + idx * 0.08 + 0.38);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.42);
+                });
+            } catch (e) {
+                // نادیده گرفتن محدودیت صوتی مرورگر
+            }
+        }
+
+        /* =========================================================================
+           ذخیره‌سازی وضعیت باز شدنِ قفلِ زمستون و آرزوی ثبت‌شده
+           ========================================================================= */
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(MAP_CONFIG.storageKey);
+                if (!raw) return { winterOpened: false, winterWish: '' };
+                const parsed = JSON.parse(raw);
+                return {
+                    winterOpened: Boolean(parsed.winterOpened),
+                    winterWish: typeof parsed.winterWish === 'string' ? parsed.winterWish : ''
+                };
+            } catch (e) {
+                return { winterOpened: false, winterWish: '' };
+            }
+        }
+
+        function saveState(st) {
+            try {
+                localStorage.setItem(MAP_CONFIG.storageKey, JSON.stringify(st));
+            } catch (e) {
+                // حالت خصوصی مرورگر
+            }
+        }
+
+        const appState = loadState();
+        let ambientMode = appState.winterOpened ? 'winter' : 'mix';
+
+        /* =========================================================================
+           افکتِ لطیفِ برگ‌های طلایی پاییز و برفِ زمستون روی Canvas
+           ========================================================================= */
+        const canvas = document.getElementById('ambientCanvas');
+        const ctx = canvas.getContext('2d');
+        let w = window.innerWidth;
+        let h = window.innerHeight;
+        let particles = [];
+
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function createParticle(initial = false) {
+            const isSnow = ambientMode === 'winter'
+                ? true
+                : ambientMode === 'autumn'
+                    ? false
+                    : Math.random() > 0.45;
+            return {
+                x: Math.random() * w,
+                y: initial ? Math.random() * h : -12,
+                r: isSnow ? (Math.random() * 2.2 + 0.9) : (Math.random() * 3.2 + 1.8),
+                vy: isSnow ? (Math.random() * 0.55 + 0.25) : (Math.random() * 0.65 + 0.3),
+                vx: (Math.random() - 0.5) * 0.45,
+                phase: Math.random() * Math.PI * 2,
+                isSnow,
+                alpha: Math.random() * 0.45 + 0.2
+            };
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = w < 640 ? 34 : 54;
+            for (let i = 0; i < count; i++) {
+                particles.push(createParticle(true));
+            }
+        }
+
+        function setAmbientMode(mode) {
+            ambientMode = mode;
+            if (mode === 'winter') {
+                document.body.classList.add('winter-mood');
+            } else {
+                document.body.classList.remove('winter-mood');
+            }
+            particles.forEach(p => {
+                p.isSnow = mode === 'winter' ? true : mode === 'autumn' ? false : Math.random() > 0.45;
+            });
+        }
+
+        function animateAmbient() {
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.phase += 0.015;
+                p.y += p.vy;
+                p.x += p.vx + Math.sin(p.phase) * 0.25;
+
+                if (p.y > h + 16) {
+                    particles[i] = createParticle(false);
+                    continue;
+                }
+                if (p.x < -16) p.x = w + 16;
+                if (p.x > w + 16) p.x = -16;
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                if (p.isSnow) {
+                    ctx.fillStyle = '#e0f2fe';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.phase);
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.72, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+            requestAnimationFrame(animateAmbient);
+        }
+
+        resizeCanvas();
+        initParticles();
+        if (appState.winterOpened) document.body.classList.add('winter-mood');
+        animateAmbient();
+        window.addEventListener('resize', resizeCanvas);
+
+        /* =========================================================================
+           محاسبه‌ی روزهای گذشته و زمانِ باقی‌مانده تا فصل‌های بعدی
+           ========================================================================= */
+        const now = new Date();
+        const metDate = new Date(MAP_CONFIG.metDateISO);
+        const springDate = new Date(MAP_CONFIG.springUnlockISO);
+        const summerDate = new Date(MAP_CONFIG.summerUnlockISO);
+        const yearEndDate = new Date(MAP_CONFIG.yearOneEndISO);
+
+        const daysPassed = Math.max(90, Math.floor((now - metDate) / (1000 * 60 * 60 * 24)));
+        const daysToSpring = Math.max(0, Math.ceil((springDate - now) / (1000 * 60 * 60 * 24)));
+        const daysToSummer = Math.max(0, Math.ceil((summerDate - now) / (1000 * 60 * 60 * 24)));
+        const isSpringUnlocked = now >= springDate;
+        const isSummerUnlocked = now >= summerDate;
+
+        // به‌روزرسانی هدر و نوار پیشرفتِ سال اول
+        document.getElementById('daysPassedHighlight').textContent = `${toFa(daysPassed)} روز`;
+        const yearPct = Math.min(100, Math.max(25, Math.round(((now - metDate) / (yearEndDate - metDate)) * 100)));
+        const completedSeasons = isSummerUnlocked ? 3 : isSpringUnlocked ? 2 : 1;
+        document.getElementById('yearProgressLabel').textContent = `${toFa(completedSeasons)} فصل از ۴ فصل • ${toFa(yearPct)}٪`;
+        document.getElementById('yearProgressBar').style.width = `${yearPct}%`;
+
+        /* =========================================================================
+           داده‌های ۴ فصلِ سالِ اول
+           ========================================================================= */
+        const seasonsData = [
+            {
+                id: 'autumn',
+                num: 'فصلِ اول',
+                title: 'پاییزِ آشنایی',
+                dates: '۴ مهر تا ۴ دی ۱۴۰۵',
+                icon: '🍂',
+                unlocked: true,
+                statusText: 'تکمیل شد ✓',
+                shortDesc: '۹۰ روزِ اول، از اولین حرف‌ها تا ۱۹ سالگیت و امشب...',
+                cardClass: 'card-autumn'
+            },
+            {
+                id: 'winter',
+                num: 'فصلِ دوم',
+                title: 'اولین زمستونِ ما',
+                dates: '۴ دی تا ۴ فروردین',
+                icon: '❄️',
+                unlocked: true,
+                statusText: appState.winterOpened ? 'در حالِ ساختنِ خاطره ❄️' : 'آماده‌ی باز شدن ✨',
+                shortDesc: appState.winterOpened
+                    ? 'قفلش باز شد؛ سه ماهِ سردِ پیشِ رو با گرمای حرف‌های خودمون.'
+                    : 'قفلِ فصلِ دوم امشب باز شد — بزن روش تا واردِ زمستونمون شیم.',
+                cardClass: 'card-winter'
+            },
+            {
+                id: 'spring',
+                num: 'فصلِ سوم',
+                title: 'بهارِ ۶ ماهگی',
+                dates: '۴ فروردین تا ۴ تیر',
+                icon: '🌸',
+                unlocked: isSpringUnlocked,
+                statusText: isSpringUnlocked ? 'باز شد 🌸' : `قفل تا ۴ فروردین 🔒`,
+                shortDesc: isSpringUnlocked
+                    ? 'خوش اومدی به بهار و ۶ ماهگیمون!'
+                    : `${toFa(daysToSpring)} روز دیگه قفلِ بهار خودکار باز می‌شه...`,
+                cardClass: isSpringUnlocked ? 'card-autumn' : 'card-locked'
+            },
+            {
+                id: 'summer',
+                num: 'فصلِ چهارم',
+                title: 'تابستون تا یک‌سالگی',
+                dates: '۴ تیر تا ۴ مهر ۱۴۰۶',
+                icon: '☀️',
+                unlocked: isSummerUnlocked,
+                statusText: isSummerUnlocked ? 'باز شد ☀️' : `قفل تا ۴ تیر 🔒`,
+                shortDesc: isSummerUnlocked
+                    ? 'آخراشیم تا جشنِ یک‌سالگیِ ۴ مهر!'
+                    : `${toFa(daysToSummer)} روز دیگه تا آخرین فصلِ سالِ اولمون...`,
+                cardClass: isSummerUnlocked ? 'card-autumn' : 'card-locked'
+            }
+        ];
+
+        /* =========================================================================
+           نمایش پیام کوتاه (Toast)
+           ========================================================================= */
+        const toastBar = document.getElementById('toastBar');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastBar.textContent = msg;
+            toastBar.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastBar.style.opacity = '0';
+            }, 3200);
+        }
+
+        /* =========================================================================
+           رندر کارت‌های ۴ فصل
+           ========================================================================= */
+        const seasonsGrid = document.getElementById('seasonsGrid');
+
+        function renderCards() {
+            seasonsGrid.innerHTML = '';
+            seasonsData.forEach((s, idx) => {
+                // به‌روزرسانی متنِ زمستون بعد از باز شدن
+                if (s.id === 'winter') {
+                    s.statusText = appState.winterOpened ? 'در حالِ شروع ❄️' : 'قفلش امشب باز شد ✨';
+                    s.shortDesc = appState.winterOpened
+                        ? 'اولین زمستونمون رسماً شروع شد؛ بزن تا قرار و پیامش رو ببینی.'
+                        : 'بزن روش تا قفلِ فصلِ دوم رو باز کنیم و بریم تو زمستونمون!';
+                }
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                const extraPulse = (s.id === 'winter' && !appState.winterOpened) ? 'pulse-unlock' : '';
+                card.className = `season-card ${s.cardClass} ${extraPulse} rounded-3xl p-5 text-right flex flex-col justify-between min-h-[172px] relative overflow-hidden cursor-pointer fade-up`;
+                card.style.animationDelay = `${idx * 0.08}s`;
+
+                const badgeStyle = s.id === 'autumn'
+                    ? 'bg-amber-400/15 text-amber-200 border-amber-300/35'
+                    : s.id === 'winter'
+                        ? 'bg-sky-400/15 text-sky-200 border-sky-300/40'
+                        : s.unlocked
+                            ? 'bg-pink-400/15 text-pink-200 border-pink-300/35'
+                            : 'bg-slate-800/80 text-slate-400 border-white/10';
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <span class="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-2xl ${!s.unlocked ? 'grayscale opacity-65' : ''}">
+                            ${s.icon}
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full border text-[10px] font-extrabold ${badgeStyle}">
+                            ${s.statusText}
+                        </span>
+                    </div>
+
+                    <div>
+                        <div class="text-[11px] font-bold text-slate-400 mb-0.5">${s.num} • ${s.dates}</div>
+                        <h2 class="text-lg font-black ${s.unlocked ? 'text-white' : 'text-slate-300/80'} mb-1.5">
+                            ${s.title}
+                        </h2>
+                        <p class="text-xs leading-relaxed ${s.unlocked ? 'text-slate-300/85' : 'text-slate-400/80'}">
+                            ${s.shortDesc}
+                        </p>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => handleSeasonClick(s, card));
+                seasonsGrid.appendChild(card);
+            });
+        }
+
+        /* =========================================================================
+           باز کردن مودالِ جزئیات هر فصل
+           ========================================================================= */
+        const seasonModal = document.getElementById('seasonModal');
+        const modalBodyContent = document.getElementById('modalBodyContent');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        function openModal(html) {
+            modalBodyContent.innerHTML = html;
+            seasonModal.classList.remove('hidden');
+            seasonModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            seasonModal.classList.add('hidden');
+            seasonModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        seasonModal.addEventListener('click', (e) => {
+            if (e.target === seasonModal) closeModal();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        function handleSeasonClick(season, cardEl) {
+            if (!season.unlocked) {
+                playChime('lock');
+                cardEl.classList.remove('shake-lock');
+                void cardEl.offsetWidth;
+                cardEl.classList.add('shake-lock');
+                const daysLeft = season.id === 'spring' ? daysToSpring : daysToSummer;
+                showToast(`هنوز زوده! ${toFa(daysLeft)} روز دیگه قفلِ «${season.title}» خودکار باز می‌شه 🔒✨`);
+                return;
+            }
+
+            if (season.id === 'autumn') {
+                setAmbientMode('autumn');
+                playChime('soft');
+                openAutumnModal();
+            } else if (season.id === 'winter') {
+                setAmbientMode('winter');
+                if (!appState.winterOpened) {
+                    appState.winterOpened = true;
+                    saveState(appState);
+                    playChime('unlock');
+                    renderCards();
+                    showToast('قفلِ اولین زمستونمون باز شد! ❄️✨');
+                } else {
+                    playChime('soft');
+                }
+                openWinterModal();
+            } else if (season.id === 'spring') {
+                playChime('unlock');
+                openModal(`
+                    <div class="text-center pt-2">
+                        <div class="text-4xl mb-3">🌸</div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-pink-400/15 border border-pink-300/35 text-pink-200 text-[11px] font-bold mb-3">
+                            ۴ فروردین ۱۴۰۶ • ۶ ماهگی
+                        </span>
+                        <h3 class="text-2xl font-black text-white mb-3">قفلِ بهارِ ما باز شد!</h3>
+                        <p class="text-sm text-slate-200/90 leading-8 text-right">
+                            اگه الان اینو می‌خونی یعنی ۶ ماه از ۴ مهر گذشته و ما از اولین پاییز و زمستونمون هم رد شدیم! امیدوارم تا امروز هم فاصله‌مون کمتر شده باشه و هم خنده‌هامون دو برابر. بهارمون مبارک نرگسِ من 💛
+                        </p>
+                    </div>
+                `);
+            } else if (season.id === 'summer') {
+                playChime('unlock');
+                openModal(`
+                    <div class="text-center pt-2">
+                        <div class="text-4xl mb-3">☀️</div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-[11px] font-bold mb-3">
+                            ۴ تیر ۱۴۰۶ • ۹ ماهگی
+                        </span>
+                        <h3 class="text-2xl font-black text-white mb-3">رسیدیم به آخرین فصلِ سالِ اول!</h3>
+                        <p class="text-sm text-slate-200/90 leading-8 text-right">
+                            فقط یه فصل دیگه مونده تا یک‌سالگیمون تو ۴ مهر... مرسی که تو تموم این ۹ ماه کنارم موندی و دنیای منو قشنگ‌تر کردی دخترِ من 💛✨
+                        </p>
+                    </div>
+                `);
+            }
+        }
+
+        function openAutumnModal() {
+            openModal(`
+                <div>
+                    <div class="flex items-center gap-3 mb-4 pl-10">
+                        <span class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-300/35 flex items-center justify-center text-2xl shrink-0">🍂</span>
+                        <div>
+                            <div class="text-[11px] font-bold text-amber-200/90">فصلِ اول • تکمیل شد ✓</div>
+                            <h3 class="text-xl font-black text-white">خلاصه‌ی پاییزِ ما (۴ مهر تا ۴ دی)</h3>
+                        </div>
+                    </div>
+
+                    <!-- آمار کوتاه و شیرین -->
+                    <div class="grid grid-cols-3 gap-2.5 mb-5 text-center">
+                        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
+                            <div class="text-lg font-black text-amber-200">۹۰</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">روز کنار هم</div>
+                        </div>
+                        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
+                            <div class="text-lg font-black text-pink-200">۱۹</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">جشنِ ۲۸ آذر</div>
+                        </div>
+                        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
+                            <div class="text-lg font-black text-sky-200">∞</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">فکرِ آخرِ شب</div>
+                        </div>
+                    </div>
+
+                    <!-- تایم‌لاین خیلی جمع‌وجور از ۴ ایستگاهِ پاییز -->
+                    <div class="space-y-3 mb-5 border-r-2 border-amber-300/35 pr-4">
+                        <div>
+                            <div class="text-xs font-extrabold text-amber-200">۴ مهر ۱۴۰۵ • شروعِ قصه</div>
+                            <p class="text-xs text-slate-300/90 leading-6">یه روزِ معمولی که بی‌صدا شد قشنگ‌ترین تاریخِ تقویمِ من.</p>
+                        </div>
+                        <div>
+                            <div class="text-xs font-extrabold text-amber-200">آبان • امن‌ترین جای روز</div>
+                            <p class="text-xs text-slate-300/90 leading-6">وقتی چت‌هامون و حرف‌های نصفه‌شب شد عادتِ هر روزمون.</p>
+                        </div>
+                        <div>
+                            <div class="text-xs font-extrabold text-amber-200">۲۸ آذر • نوزده‌سالگیِ نرگس</div>
+                            <p class="text-xs text-slate-300/90 leading-6">اولین تولدی که تونستم جزو کسایی باشم که بهت تبریک می‌گن.</p>
+                        </div>
+                        <div>
+                            <div class="text-xs font-extrabold text-amber-200">۴ دی • پایانِ قشنگ‌ترین پاییز</div>
+                            <p class="text-xs text-slate-300/90 leading-6">سه ماه گذشت و هنوزم هر روزش از روزِ قبلش دل‌چسب‌تره.</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-amber-400/[0.08] border border-amber-300/25 p-4 text-xs sm:text-[13px] leading-7 text-amber-50/95">
+                        مرسی که این پاییز رو انقدر قشنگ کردی نرگسِ من؛ اصلاً نفهمیدم چطوری ۹۰ روزش گذشت 💛
+                    </div>
+                </div>
+            `);
+        }
+
+        function openWinterModal() {
+            const savedWishVal = appState.winterWish.replace(/"/g, '&quot;');
+            openModal(`
+                <div>
+                    <div class="flex items-center gap-3 mb-4 pl-10">
+                        <span class="w-12 h-12 rounded-2xl bg-sky-400/15 border border-sky-300/40 flex items-center justify-center text-2xl shrink-0">❄️</span>
+                        <div>
+                            <div class="text-[11px] font-bold text-sky-200">فصلِ دوم • قفلش امشب باز شد ✨</div>
+                            <h3 class="text-xl font-black text-white">خوش اومدی به اولین زمستونمون</h3>
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-200/90 leading-7 mb-5">
+                        از امشب (۴ دی) تا بهار (۴ فروردین)، سه ماهِ سردِ پیشِ رومون رو قراره با حرف‌های خودمونی، خنده‌های بی‌دلیل و بودن کنارِ هم گرم کنیم.
+                    </p>
+
+                    <!-- ۴ قرارِ کوچیک و خودمونی برای زمستون -->
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 mb-5">
+                        <div class="text-xs font-extrabold text-sky-200 mb-3">قرارهای کوچیکِ این فصلِ ما:</div>
+                        <ul class="space-y-2.5 text-xs text-slate-200/90">
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-sky-300">✦</span>
+                                <span>یه عالمه چتِ گرمِ شب‌های سرد و فیلم دیدن‌های دوتایی</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-sky-300">✦</span>
+                                <span>قهرهای نازِ کوتاه‌تر و آشتی‌های فوری‌تر 😌</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-sky-300">✦</span>
+                                <span>هوای دلِ همو داشتن تو روزهای شلوغ و خسته</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="text-sky-300">✦</span>
+                                <span>یه قدمِ دیگه نزدیک‌تر شدن به اون اولین قهوه‌ی حضوری ☕</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- بخشِ اختیاریِ ثبتِ یه آرزو برای زمستون -->
+                    <div class="rounded-2xl bg-sky-400/[0.08] border border-sky-300/25 p-4">
+                        <label for="winterWishInput" class="block text-xs font-extrabold text-sky-100 mb-1.5">
+                            یه آرزو یا قرارِ کوچیک برای این زمستونمون بنویس (اختیاری):
+                        </label>
+                        <input id="winterWishInput" type="text" maxlength="110" value="${savedWishVal}" placeholder="مثلاً: تو این زمستون بالاخره همو ببینیم..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-sky-300/30 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-300 mb-3">
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="saveWinterWishBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-300 hover:bg-sky-200 text-slate-950 font-extrabold text-xs transition active:scale-95 cursor-pointer">
+                                ثبت تو نقشه‌ی زمستون ❄️
+                            </button>
+                            <button id="copyWinterWishBtn" type="button" class="py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sky-100 font-bold text-xs transition active:scale-95 cursor-pointer">
+                                کپی برای علی
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `);
+
+            const wishInput = document.getElementById('winterWishInput');
+            const saveBtn = document.getElementById('saveWinterWishBtn');
+            const copyBtn = document.getElementById('copyWinterWishBtn');
+
+            saveBtn.addEventListener('click', () => {
+                appState.winterWish = wishInput.value.trim();
+                saveState(appState);
+                playChime('soft');
+                showToast(appState.winterWish ? 'آرزوی زمستونمون تو نقشه ثبت شد ❄️💛' : 'ثبت شد! ❄️');
+            });
+
+            copyBtn.addEventListener('click', () => {
+                const txt = wishInput.value.trim();
+                const shareMsg = txt
+                    ? `قفلِ فصلِ دومِ نقشه‌مون باز شد ❄️✨\nآرزوم برای اولین زمستونمون: «${txt}»\n۳ ماهگیمون مبارک علی 💛`
+                    : `قفلِ فصلِ دومِ نقشه‌مون باز شد ❄️✨\n۳ ماهگیمون مبارک علی 💛`;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(shareMsg).then(() => {
+                        showToast('کپی شد! بفرست تو چت برای علی 💛');
+                    }).catch(() => {
+                        showToast('آرزوت ثبت شد؛ می‌تونی همین الان تو چت بگی 💛');
+                    });
+                } else {
+                    showToast('آرزوت ثبت شد؛ می‌تونی همین الان تو چت بگی 💛');
+                }
+            });
+        }
+
+        /* =========================================================================
+           دکمه‌ی قطع و وصل صدا
+           ========================================================================= */
+        const soundToggleBtn = document.getElementById('soundToggleBtn');
+        const iconSoundOn = document.getElementById('iconSoundOn');
+        const iconSoundOff = document.getElementById('iconSoundOff');
+
+        soundToggleBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            iconSoundOn.classList.toggle('hidden', !soundEnabled);
+            iconSoundOff.classList.toggle('hidden', soundEnabled);
+        });
+
+        renderCards();
+    </script>
+</body>
+</html>
